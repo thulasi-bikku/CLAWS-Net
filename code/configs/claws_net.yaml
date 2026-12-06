@@ -1,0 +1,42 @@
+# Hyper-parameters reported in the manuscript (Section 4.2, "Implementation details").
+preprocess:
+  gaussian_sigma: 1.0          # sigma of the Gaussian edge-enhancement kernel (Eq. 4)
+  bilateral_sigma_spatial: 2.0 # spatial kernel of the bilateral filter (Eq. 5)
+  bilateral_sigma_range: 0.1   # range kernel (intensities scaled to [0, 1])
+  patch_size: 64
+  offsets: [-4, 0, 4]          # slices used to build each 2.5D view
+labels:
+  malignant_min_score: 3.5     # mean LIDC malignancy rating >= 3.5 -> malignant
+  benign_max_score: 2.5        # mean LIDC malignancy rating <= 2.5 -> benign
+  min_diameter_mm: 3.0
+  min_readers: 3
+split:
+  mode: holdout                # patient-level, stratified
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  seed: 42
+pretrain:
+  optimizer: adamw
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  batch_size: 64
+  temperature: 0.07
+  epochs: 100
+finetune:
+  optimizer: adamw
+  lr: 5.0e-5
+  scheduler: cosine
+  batch_size: 16
+  epochs: 80
+  early_stopping_patience: 15  # on validation F1-score
+loss:
+  focal_gamma: 2.0
+  focal_alpha: 0.25
+  margin: 1.0
+  lambda_kl: 0.1
+model:
+  d_model: 256
+  heads: 8
+  depth: 2
+  n_subtypes: 3

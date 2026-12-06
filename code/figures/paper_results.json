@@ -1,0 +1,37 @@
+{
+  "_note": "Values transcribed from Tables I-V of the manuscript. Replace with the metrics produced by scripts/make_report.py if the experiments are re-run.",
+  "table1": {
+    "CLAWS-Net":   {"accuracy": 95.2, "precision": 94.1, "recall": 96.0, "f1": 95.0},
+    "ISANET":      {"accuracy": 91.5, "precision": 90.3, "recall": 92.0, "f1": 91.1},
+    "EM-SVM":      {"accuracy": 89.2, "precision": 87.8, "recall": 90.1, "f1": 88.9},
+    "NN-OLC":      {"accuracy": 88.0, "precision": 85.2, "recall": 87.3, "f1": 86.2},
+    "Lung-EffNet": {"accuracy": 90.3, "precision": 91.0, "recall": 89.5, "f1": 90.2}
+  },
+  "table2": {
+    "CLAWS-Net":   {"time_reduction": 35, "acc_30": 93.2, "diversity": 0.92},
+    "ISANET":      {"time_reduction": 20, "acc_30": 85.5, "diversity": 0.78},
+    "EM-SVM":      {"time_reduction": 15, "acc_30": 82.1, "diversity": 0.74},
+    "NN-OLC":      {"time_reduction": 10, "acc_30": 79.0, "diversity": 0.70},
+    "Lung-EffNet": {"time_reduction": 12, "acc_30": 81.3, "diversity": 0.72}
+  },
+  "table3": {
+    "CLAWS-Net":   {"imbalance": 0.94, "subtype_acc": 91.8},
+    "ISANET":      {"imbalance": 0.81, "subtype_acc": 83.5},
+    "Lung-EffNet": {"imbalance": 0.76, "subtype_acc": 78.9},
+    "NN-OLC":      {"imbalance": 0.70, "subtype_acc": 75.2},
+    "EM-SVM":      {"imbalance": 0.73, "subtype_acc": 77.0}
+  },
+  "table4": {
+    "Full model":            {"accuracy": 95.2, "f1": 95.0, "auc": 0.975, "dsc": 0.93},
+    "w/o contrastive":       {"accuracy": 91.7, "f1": 91.5, "auc": 0.942, "dsc": 0.89},
+    "w/o multi-view":        {"accuracy": 90.8, "f1": 90.1, "auc": 0.935, "dsc": 0.87},
+    "w/o AWDF":              {"accuracy": 92.3, "f1": 92.1, "auc": 0.945, "dsc": 0.90},
+    "CN-VGG":                {"accuracy": 89.4, "f1": 88.0, "auc": 0.912, "dsc": 0.88},
+    "ISANET":                {"accuracy": 91.5, "f1": 91.1, "auc": 0.895, "dsc": 0.85}
+  },
+  "table5": {
+    "CLAWS-Net": {"accuracy": 95.2, "precision": 94.1, "recall": 96.0, "f1": 95.0, "auc": 0.975, "dsc": 0.93, "hd": 4.2, "time": 0.89, "params": 21.5},
+    "CN-VGG":    {"accuracy": 89.4, "precision": 87.8, "recall": 88.2, "f1": 88.0, "auc": 0.912, "dsc": 0.88, "hd": 6.7, "time": 1.12, "params": 38.2},
+    "NN-OLC":    {"accuracy": 88.0, "precision": 85.2, "recall": 87.3, "f1": 86.2, "auc": 0.895, "dsc": 0.85, "hd": 7.9, "time": 1.05, "params": 31.0}
+  }
+}
